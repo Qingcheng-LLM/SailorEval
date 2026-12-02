@@ -37,7 +37,7 @@ python -m evaluation score --task maritime_english --responses 1234/runs/english
 
 A container ship is making 16 knots when the bridge team spots vessels trawling 0.6 nautical miles ahead. Identifying a fishing vessel answers only the first part of the captain's question. Its activity matters for the encounter under Rule 18 of the collision regulations, and the other vessels need to understand what the container ship intends to do.
 
-[![A container ship approaches trawlers. Four panels connect lookout observations, collision regulations, ship handling and radio communication.](figures/figure1.png)](figures/figure1.pdf)
+<p align="center"><a href="figures/figure1.pdf"><img src="figures/figure1.png" width="540" alt="A container ship approaches trawlers. Four panels connect lookout observations, collision regulations, ship handling and radio communication."></a></p>
 
 **Figure 1.** Read the lower panels from left to right. In this illustrated encounter, the captain identifies the trawling activity, considers the give-way obligation, chooses a starboard alteration and communicates the maneuver by VHF. The example motivates testing perception, rule interpretation and practical reasoning separately. [Full-size figure](figures/figure1.pdf)
 
@@ -45,7 +45,7 @@ A container ship is making 16 knots when the bridge team spots vessels trawling 
 
 The paper organizes the tasks around the competencies expected of seafarers. Read the wheel by color. Blue asks what a model can recognize in an image or hear in a radio call. Orange tests whether it understands maritime language and standardized messages. Green asks it to use that information, for example to produce a radio message or predict a vessel's next position from its AIS track.
 
-[![Three sectors group the tasks into perception, understanding, and reasoning and application. Audio and visual markers identify tasks that use those inputs.](figures/figure2.png)](figures/figure2.pdf)
+<p align="center"><a href="figures/figure2.pdf"><img src="figures/figure2.png" width="500" alt="Three sectors group the tasks into perception, understanding, and reasoning and application. Audio and visual markers identify tasks that use those inputs."></a></p>
 
 **Figure 2.** In the released test set, **perception** accounts for 924 samples across 3 tasks, **understanding** for 1,120 across 3, and **reasoning and application** for 9,335 across 10. Together they account for all **11,379 samples across 16 tasks**. [Full-size figure](figures/figure2.pdf)
 
