@@ -1,0 +1,16 @@
+{
+  "paper_model_label": "SET_THE_EXACT_PAPER_MODEL_LABEL",
+  "model": "REPLACE_WITH_EXACT_MODEL_OR_SNAPSHOT_ID",
+  "model_revision": "REPLACE_WITH_PROVIDER_SNAPSHOT_OR_LOCAL_WEIGHT_HASH",
+  "adapter": "evaluation.adapters.openai_chat:Adapter",
+  "base_url": "https://api.openai.com/v1",
+  "api_key_env": "SAILOREVAL_API_KEY",
+  "capabilities": ["text"],
+  "voice": null,
+  "timeout_seconds": 180,
+  "network_retries": 2,
+  "omit_parameters": [],
+  "token_limit_parameter": "max_completion_tokens",
+  "asr": null,
+  "notes": "Fill exact IDs/revisions and supported modalities; do not use unresolved placeholders for a real run. Provider-specific omissions must be explicit. ASR can be configured with adapter evaluation.adapters.whisper_asr:Adapter and checkpoint_path."
+}

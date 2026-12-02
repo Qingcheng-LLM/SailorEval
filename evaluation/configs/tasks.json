@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "tasks": [
+    {
+      "id": "radio_understanding",
+      "name": "Radio Communication Understanding",
+      "kind": "mcq",
+      "paper_count": 240,
+      "path": "radio_understanding/test.jsonl"
+    },
+    {
+      "id": "radio_generation",
+      "name": "Radio Communication Generation",
+      "kind": "generation",
+      "paper_count": 240,
+      "path": "radio_generation/test.jsonl"
+    },
+    {
+      "id": "message_parsing",
+      "name": "Standardized Navigational Message Parsing",
+      "kind": "mcq",
+      "paper_count": 214,
+      "path": "message_parsing/test.jsonl"
+    },
+    {
+      "id": "message_generation",
+      "name": "Standardized Navigational Message Generation",
+      "kind": "generation",
+      "paper_count": 138,
+      "path": "message_generation/test.jsonl"
+    },
+    {
+      "id": "ship_identification",
+      "name": "Ship Identification",
+      "kind": "classification",
+      "paper_count": 151,
+      "path": "ship_identification/test.jsonl"
+    },
+    {
+      "id": "chart_usage",
+      "name": "Navigation Chart Usage",
+      "kind": "mcq",
+      "paper_count": 606,
+      "path": "chart_usage/test.jsonl"
+    },
+    {
+      "id": "electronic_chart",
+      "name": "Electronic Navigational Chart Understanding",
+      "kind": "mcq",
+      "paper_count": 535,
+      "path": "electronic_chart/test.jsonl"
+    },
+    {
+      "id": "navigation_environment",
+      "name": "Navigation Environment Assessment",
+      "kind": "mcq",
+      "paper_count": 2107,
+      "path": "navigation_environment/test.jsonl"
+    },
+    {
+      "id": "route_prediction",
+      "name": "Route Prediction",
+      "kind": "trajectory",
+      "paper_count": 700,
+      "path": "route_prediction/test.jsonl"
+    },
+    {
+      "id": "maneuvering_collision",
+      "name": "Ship Maneuvering & Collision Avoidance",
+      "kind": "mcq",
+      "paper_count": 1216,
+      "path": "maneuvering_collision/test.jsonl"
+    },
+    {
+      "id": "ship_structure",
+      "name": "Ship Structure & Transportation",
+      "kind": "mcq",
+      "paper_count": 2196,
+      "path": "ship_structure/test.jsonl"
+    },
+    {
+      "id": "safety_emergency",
+      "name": "Maritime Safety & Emergency",
+      "kind": "mcq",
+      "paper_count": 308,
+      "path": "safety_emergency/test.jsonl"
+    },
+    {
+      "id": "ship_management",
+      "name": "Ship Management",
+      "kind": "mcq",
+      "paper_count": 426,
+      "path": "ship_management/test.jsonl"
+    },
+    {
+      "id": "maritime_english",
+      "name": "Maritime English Comprehension",
+      "kind": "mcq",
+      "paper_count": 817,
+      "path": "maritime_english/test.jsonl"
+    },
+    {
+      "id": "maritime_law",
+      "name": "Maritime Law",
+      "kind": "mcq",
+      "paper_count": 1790,
+      "path": "maritime_law/test.jsonl"
+    },
+    {
+      "id": "marine_engineering",
+      "name": "Marine Engineering Fundamentals",
+      "kind": "mcq",
+      "paper_count": 318,
+      "path": "marine_engineering/test.jsonl"
+    }
+  ]
+}

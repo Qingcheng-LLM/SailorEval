@@ -1,0 +1,83 @@
+{
+  "version": "curated-protocol-1.1",
+  "paper_defined": {
+    "setting": "zero-shot",
+    "few_shot_examples": 0,
+    "retrieval": false,
+    "external_tools_for_answering": false,
+    "mcq_metric": "accuracy",
+    "classification_metric": "accuracy",
+    "radio_generation_metric": "BLEU after ASR of generated audio",
+    "message_generation_metric": "0.8 * fixed-field EM + 0.2 * body BLEU",
+    "route_prediction_metric": "mean geodesic distance error in kilometers",
+    "expert_subset_per_task": 100,
+    "minimum_experts_per_task": 2,
+    "asr_model": "Whisper Large-v3",
+    "source": "Supplied manuscript pp.5-7 and supplementary Appendices A,F,G; reference PDFs archived outside the standalone code/data package."
+  },
+  "added_defaults_not_reported_in_paper": {
+    "seed": 42,
+    "temperature": 0,
+    "top_p": 1,
+    "max_output_tokens_direct": 1024,
+    "max_output_tokens_cot": 4096,
+    "concurrency": 1,
+    "network_retries": 2,
+    "provider_timeout_seconds": 180,
+    "mcq_output": "Final Answer: A (one of A/B/C/D)",
+    "fixed_field_em": "mean of three case-sensitive exact matches after Unicode NFC and whitespace normalization",
+    "bleu": {
+      "library": "sacrebleu",
+      "tokenize": "13a",
+      "lowercase": false,
+      "smooth_method": "exp",
+      "effective_order": false,
+      "aggregation": "corpus",
+      "scale": "0-100"
+    },
+    "geodesic": "GeographicLib WGS84 ellipsoid; s12 / 1000",
+    "invalid_mcq_or_classification": "counts as incorrect; denominator includes all selected samples",
+    "invalid_route_output": "MGDE is null/incomplete; valid-only average is diagnostic and never a replacement",
+    "missing_responses": "reject by default; --allow-incomplete retains the full denominator and marks run incomplete",
+    "unsupported_modality": "fail explicitly; never silently substitute a transcript or drop a sample",
+    "unsupported_provider_parameters": "must be explicitly listed in model configuration; effective parameters are recorded",
+    "expert_subset": "Historical expert IDs unavailable; draft proposals archived and not distributed with this test-only dataset.",
+    "request_roles": "paper instruction and query combined in one user message; no extra system instructions",
+    "option_order": "Initial seed42 balancing is retained. Targeted corrections preserve each item's answer letter; subsequent quality exclusions may leave small count differences. Validate reports actual distributions and the majority-position baseline. Do not reshuffle normal items to restore exact balance. Fixed choices are in test.jsonl; reannotation history is outside the test data.",
+    "asr_revision": "must record actual model revision/weight hash; no unverified historical revision is invented"
+  },
+  "cot_tasks": [
+    "chart_usage",
+    "navigation_environment",
+    "maneuvering_collision",
+    "ship_structure",
+    "safety_emergency",
+    "ship_management",
+    "maritime_law",
+    "marine_engineering"
+  ],
+  "modality_ablation_tasks": [
+    "radio_understanding",
+    "ship_identification",
+    "electronic_chart"
+  ],
+  "sources": {
+    "bleu": "https://github.com/mjpost/sacrebleu",
+    "geodesic": "https://geographiclib.sourceforge.io/html/python/code.html",
+    "provider_chat": "https://developers.openai.com/api/reference/python/resources/chat/subresources/completions/methods/create",
+    "provider_audio": "https://developers.openai.com/api/docs/guides/audio-chat-completions"
+  },
+  "dataset_quality_policy": {
+    "source": "Supplied supplementary Appendix C, p.3, and Appendix D task-construction descriptions; checked against Appendix A examples.",
+    "scope": "Only confirmed defective or answer-revealing inherited repairs are revised. Normal samples are preserved; no global option reshuffling.",
+    "difficulty": "Retain the professional knowledge target; use complete conditions and plausible distractors. Wording complexity is not a difficulty score.",
+    "empirical_difficulty_verified": false,
+    "expert_reapproval_recorded": false,
+    "generation_input": "Key semantic facts are permitted; the complete target-body template is not provided for copying.",
+    "known_paper_data_differences": [
+      "AIS forecast horizons remain 306?587 seconds; no unsupported 30-minute targets are fabricated.",
+      "530 retained ENCU items remain literal two-window text grounding and need further expert reannotation for full historical scope. Thirty items on six charts are restored with reviewed English-localized image derivatives; question text, answer keys and window coordinates are unchanged.",
+      "Historical expert-subset IDs, all expert signoffs and source rights remain unverified."
+    ]
+  }
+}

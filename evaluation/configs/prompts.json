@@ -1,0 +1,30 @@
+{
+  "source": "Supplementary Material, Appendix A; whitespace and PDF line-wrap hyphenation normalized",
+  "instructions": {
+    "radio_understanding": "You are an expert in maritime radio communication understanding. Please carefully listen to the given VHF communication audio and answer the multiple-choice question based only on the audio content. Select the most appropriate option from the given choices.",
+    "radio_generation": "You are a maritime radio communication officer. Based on the given scenario, generate a clear and standard marine radio message in audio form.",
+    "message_parsing": "You are an expert in standardized navigational message understanding. Please carefully read the given maritime message and answer the multiple-choice question based on the message content. Select the most appropriate option from the given choices.",
+    "message_generation": "You are a NAVTEX message generation assistant. Your task is to generate a standardized maritime NAVTEX message based on the following content and output the result in JSON format.",
+    "ship_identification": "You are a vessel identification expert. Please examine the supplied ship image and determine the type of this vessel. The vessel belongs to one of the ship categories specified in the question.",
+    "chart_usage": "You are an experienced expert in the use of Navigation Charts. Please select the single correct answer for the following multiple-choice question.",
+    "electronic_chart": "You are an expert in electronic navigational chart understanding. Please carefully analyze the given chart image and answer the question based only on the visual information in the chart. Select the most appropriate option from the given choices.",
+    "navigation_environment": "You are an experienced expert in Navigation and Environmental Assessment. Please select the single correct answer for the following multiple-choice question.",
+    "route_prediction": "You are a vessel trajectory prediction expert. Based on the historical trajectory points of the vessel provided in the following question, predict the vessel's position at the specified time point.",
+    "maneuvering_collision": "You are an experienced expert in Ship Maneuvering and Collision Avoidance. Please select the single correct answer for the following multiple-choice question.",
+    "ship_structure": "You are an experienced expert in Ship Structure and Maritime Transportation. Please select the single correct answer for the following multiple-choice question.",
+    "safety_emergency": "You are an experienced expert in Maritime Safety and Emergency Management. Please select the single correct answer for the following multiple-choice question.",
+    "ship_management": "You are an experienced maritime management expert. Please select the single correct answer for the following multiple-choice question.",
+    "maritime_english": "You are an experienced expert in standard international maritime English. Please select the single correct answer for the following multiple-choice question.",
+    "maritime_law": "You are an experienced expert in Maritime Law. Please select the single correct answer for the following multiple-choice question.",
+    "marine_engineering": "You are an experienced Marine Engineering expert. Please select the single correct answer for the following multiple-choice question."
+  },
+  "cot": "Please analyze the problem step by step based on the given scenario, maritime rules, operational procedures, and relevant professional knowledge. Carefully identify the key factors involved in the problem. When necessary, reason about spatial relationships, vessel movements, environmental conditions, safety constraints, and possible operational risks before making a decision. Do not directly guess the answer. Your reasoning should be logically consistent with maritime practice and international maritime regulations. After completing the reasoning process, provide the final answer in the following format: Final Answer: {option}",
+  "curated_amendments": {
+    "ship_identification": "Example-specific filename and the unrepresented class count were replaced with generic image/category wording. The category vocabulary still includes all 31 paper categories.",
+    "radio_generation": "All reference facts, sender, recipient and source-specified priority come from one coherent source-dialogue report at one time point. No MMSI is invented if absent.",
+    "message_generation": "Source NAVTEX key semantics are provided as structured facts, not verbatim reference-body sentences. Reference bodies, three fixed fields, output schema and 0.8 EM + 0.2 BLEU metric are retained. Unqualified numeric-source entries are withheld rather than assigned invented units.",
+    "output_contracts": "Machine-readable output constraints below are added defaults, not undocumented claims about historical runs.",
+    "message_parsing": "Rewritten two-field reading questions use only verifiable readable source text and distinguish reception metadata from message UTC groups.",
+    "electronic_chart": "Five source-pixel-verified light/limitation questions use labelled chart regions and professional chart interpretation. The other 530 inherited two-window text-grounding samples are unchanged and remain a known difference from the historical ENCU scope. No source labels are supplied as answers in input context."
+  }
+}

@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+.ssh/
+.cache/
+.DS_Store
+evaluation/configs/*.local.json
+evaluation/configs/*credentials*.json
+evaluation/configs/*secrets*.json
+*.pem
+*.key
+*.p12
+*.pfx
+results/*
+1234/
+
+# Download the versioned benchmark from the Hugging Face Hub.
+/datasets/

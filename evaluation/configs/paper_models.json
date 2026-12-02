@@ -1,0 +1,237 @@
+{
+  "source": "manuscript pp.5-6/Table 2",
+  "historical_runtime_ids_available": false,
+  "models": [
+    {
+      "paper_label": "GPT-5",
+      "group": "omni",
+      "paper_input_output_families": [
+        "text",
+        "vision",
+        "audio_input",
+        "audio_output"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "GPT-4o",
+      "group": "omni",
+      "paper_input_output_families": [
+        "text",
+        "vision",
+        "audio_input",
+        "audio_output"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Gemini-3-Pro",
+      "group": "omni",
+      "paper_input_output_families": [
+        "text",
+        "vision",
+        "audio_input",
+        "audio_output"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "MiniCPM-o",
+      "group": "omni",
+      "paper_input_output_families": [
+        "text",
+        "vision",
+        "audio_input",
+        "audio_output"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Claude Sonnet 4",
+      "group": "vlm",
+      "paper_input_output_families": [
+        "text",
+        "vision"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Claude Opus 4",
+      "group": "vlm",
+      "paper_input_output_families": [
+        "text",
+        "vision"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Qwen3-VL",
+      "group": "vlm",
+      "paper_input_output_families": [
+        "text",
+        "vision"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "GLM-4.5V",
+      "group": "vlm",
+      "paper_input_output_families": [
+        "text",
+        "vision"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "InternVL3-38B",
+      "group": "vlm",
+      "paper_input_output_families": [
+        "text",
+        "vision"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Qwen2-Audio-7B",
+      "group": "alm",
+      "paper_input_output_families": [
+        "text",
+        "audio_input"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "MIMO-audio-7B",
+      "group": "alm",
+      "paper_input_output_families": [
+        "text",
+        "audio_input",
+        "audio_output"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "SALMONN-13B",
+      "group": "alm",
+      "paper_input_output_families": [
+        "text",
+        "audio_input"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Whisper Large-v3 + Qwen3-8B",
+      "group": "asr_pipeline",
+      "paper_input_output_families": [
+        "audio_input"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "DeepSeek-R1",
+      "group": "text",
+      "paper_input_output_families": [
+        "text"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "DeepSeek-V3",
+      "group": "text",
+      "paper_input_output_families": [
+        "text"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Qwen3-8B",
+      "group": "text",
+      "paper_input_output_families": [
+        "text"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Qwen3-32B",
+      "group": "text",
+      "paper_input_output_families": [
+        "text"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Llama-3.1-8B",
+      "group": "text",
+      "paper_input_output_families": [
+        "text"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Llama-3.1-70B",
+      "group": "text",
+      "paper_input_output_families": [
+        "text"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Phi-4",
+      "group": "text",
+      "paper_input_output_families": [
+        "text"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    },
+    {
+      "paper_label": "Llamarine",
+      "group": "maritime_domain",
+      "paper_input_output_families": [
+        "text"
+      ],
+      "exact_runtime_id": null,
+      "revision": null,
+      "status": "requires_explicit_runtime_configuration"
+    }
+  ]
+}
