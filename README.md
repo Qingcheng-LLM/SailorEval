@@ -4,7 +4,7 @@
 
 SailorEval evaluates how language and multimodal models handle maritime work, from interpreting a radio call or a nautical chart to forecasting vessel movement from AIS observations. The curated release contains **11,379 test samples across 16 tasks**. This repository provides the task prompts, model adapters, scoring code and validation tests.
 
-## Run a first evaluation
+## 🚀 Run a first evaluation
 
 Use Python 3.10 or later. Clone the evaluator and fetch the matching dataset revision into the same checkout. The download includes the JSONL records, manifest, checksums and media under `datasets/`.
 
@@ -31,7 +31,7 @@ python -m evaluation run --task maritime_english --config evaluation/configs/mod
 python -m evaluation score --task maritime_english --responses 1234/runs/english/responses.jsonl --out 1234/runs/english/scores.json
 ```
 
-## What SailorEval measures
+## 🧭 What SailorEval measures
 
 ### A bridge encounter in a fishing ground
 
@@ -49,7 +49,7 @@ The paper organizes the tasks around the competencies expected of seafarers. Rea
 
 **Figure 2.** In the released test set, **perception** accounts for 924 samples across 3 tasks, **understanding** for 1,120 across 3, and **reasoning and application** for 9,335 across 10. Together they account for all **11,379 samples across 16 tasks**. [Full-size figure](figures/figure2.pdf)
 
-## How the benchmark was built
+## 🛠️ How the benchmark was built
 
 The paper describes two routes from source material to questions. For exam-based tasks, maritime experts rewrote questions while preserving the skill being tested. For tasks such as route prediction, they constructed examples from filtered source records. For radio understanding and electronic-chart understanding, models helped draft candidate questions, which were paired with the corresponding recording or chart.
 
@@ -57,7 +57,7 @@ The paper describes two routes from source material to questions. For exam-based
 
 **Figure 3.** The lower branch shows how the study checked whether a question needed its media. Three models answered using only the question and options. If at least two chose the correct answer, the team discarded that candidate. This check addressed a different problem from semantic deduplication, which removed questions testing nearly the same knowledge. [Full-size figure](figures/figure3.pdf)
 
-## Evaluation settings
+## ⚙️ Evaluation settings
 
 | Task family | What is scored |
 | --- | --- |
@@ -74,14 +74,6 @@ Run the regression suite after downloading the data:
 python -m unittest discover -s evaluation/tests -v
 ```
 
-### What changes with chain-of-thought prompting?
-
-The paper compared direct answers with a prompt that asked for step-by-step analysis before the final choice. Both conditions were zero-shot and used the same questions, with no additional examples or external knowledge. Each bar shows the change in accuracy, in percentage points, when the prompt changed.
-
-[![Grouped bars compare chain-of-thought and direct prompting for four models on eight maritime reasoning and application tasks.](figures/figure4.png)](figures/figure4.pdf)
-
-**Figure 4.** GPT-5 gained **2.55 percentage points** on Ship Structure and Transportation but lost **1.46 points** on Navigation Chart Usage. A bar below zero means direct prompting was more accurate for that model and task. These values come from the paper's experiment. [Full-size figure](figures/figure4.pdf)
-
-## License
+## 📜 License
 
 The evaluation code is released under [Apache 2.0](LICENSE). The [dataset license and third-party terms](https://huggingface.co/datasets/DMU-ITREC/SailorEval/blob/main/DATA_LICENSE.md) apply to the data.
