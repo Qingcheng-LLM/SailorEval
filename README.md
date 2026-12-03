@@ -13,7 +13,7 @@ git clone https://github.com/Qingcheng-LLM/SailorEval.git
 cd SailorEval
 python -m pip install -r evaluation/requirements.txt
 python -m pip install huggingface_hub
-hf download DMU-ITREC/SailorEval --repo-type dataset --revision ef00b9846706c8eb962c9cf4192760c8d4e88597 --include "datasets/*" --local-dir .
+hf download DMU-ITREC/SailorEval --repo-type dataset --revision ccba7e53e8d19364f240db4335aacef58fdafef6 --include "datasets/*" --local-dir .
 ```
 
 List the tasks, verify the downloaded files, then inspect a single answer-free request. These commands run locally without a model API key.
@@ -21,14 +21,14 @@ List the tasks, verify the downloaded files, then inspect a single answer-free r
 ```bash
 python -m evaluation list
 python -m evaluation validate
-python -m evaluation prepare --task maritime_english --limit 1 --out 1234/runs/example.jsonl
+python -m evaluation prepare --task maritime_english --limit 1 --out results/example.jsonl
 ```
 
 To score a model, copy [the example configuration](evaluation/configs/model.example.json) to `evaluation/configs/model.local.json`. Set your provider's base URL, model ID, revision and supported capabilities. Supply the key through the environment variable named in `api_key_env`.
 
 ```bash
-python -m evaluation run --task maritime_english --config evaluation/configs/model.local.json --out 1234/runs/english
-python -m evaluation score --task maritime_english --responses 1234/runs/english/responses.jsonl --out 1234/runs/english/scores.json
+python -m evaluation run --task maritime_english --config evaluation/configs/model.local.json --out results/english
+python -m evaluation score --task maritime_english --responses results/english/responses.jsonl --out results/english/scores.json
 ```
 
 ## 🧭 What SailorEval measures
@@ -66,7 +66,7 @@ The paper describes two routes from source material to questions. For exam-based
 | Navigational message generation | Body BLEU and exact match on structured header fields |
 | AIS route prediction | Mean geodesic distance error between predicted and reference positions |
 
-[Task prompts](evaluation/configs/prompts.json), [paper settings and added defaults](evaluation/configs/protocol.json), and [historical model labels](evaluation/configs/paper_models.json) accompany the runner. Record the dataset revision, code commit and model revision when reporting results. The [data card](https://huggingface.co/datasets/DMU-ITREC/SailorEval#status) documents differences between the curated release and the paper.
+[Task prompts](evaluation/configs/prompts.json), [paper settings and added defaults](evaluation/configs/protocol.json), and [historical model labels](evaluation/configs/paper_models.json) accompany the runner. Record the dataset revision, code commit and model revision when reporting results. The [data card](https://huggingface.co/datasets/DMU-ITREC/SailorEval) lists the released tasks and sample counts.
 
 Run the regression suite after downloading the data:
 

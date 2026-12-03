@@ -1,6 +1,6 @@
 # Evaluation code and experiment settings
 
-Run `python -m evaluation` from the project root. Commands are `list`, `validate`, `prepare`, `run` and `score`. This directory contains runtime code, configuration and tests. Preparation artifacts belong in the local `1234/` directory.
+Run `python -m evaluation` from the project root. Commands are `list`, `validate`, `prepare`, `run` and `score`. This directory contains runtime code, configuration and tests.
 
 The evaluation code and configuration are licensed under [Apache-2.0](../LICENSE). Dataset contributions and third-party assets are governed separately by [DATA_LICENSE.md](../DATA_LICENSE.md). External dependencies and model weights retain their own licenses.
 
@@ -20,7 +20,7 @@ Task instructions are in `configs/prompts.json`. `configs/protocol.json` disting
 
 Added defaults: seed 42, temperature 0, top-p 1; maximum output lengths 1,024 tokens for Direct and 4,096 for CoT; concurrency 1; network retries 2; timeout 180 seconds. Unsupported parameters must be explicit in `omit_parameters`; effective values are recorded.
 
-BLEU uses pinned SacreBLEU, tokenizer 13a, case-sensitive text, exponential smoothing and corpus aggregation, with a signature. NAVTEX EM averages matches over `message_id`, `datetime` and `category_line` after Unicode NFC and whitespace normalization. Invalid trajectory outputs make official MGDE null/incomplete; valid-only means are diagnostic.
+BLEU uses pinned SacreBLEU, tokenizer 13a, case-sensitive text, exponential smoothing and corpus aggregation, with a signature. NAVTEX EM averages matches over `message_id`, `datetime` and `category_line` after Unicode NFC and whitespace normalization. MGDE requires a valid coordinate prediction for every selected sample. If one is missing or invalid, the scorer reports the official MGDE as null and lists the mean for valid predictions separately.
 
 ## Interfaces and credentials
 
@@ -49,16 +49,14 @@ Local ASR requires `openai-whisper`, compatible PyTorch and ffmpeg. Weights are 
 
 ## Outputs and validation
 
-Use `--out 1234/runs/...`. Runs write `run.json`, `requests.jsonl` and `responses.jsonl`. Resume requires identical data, prompts, protocol and configuration fingerprints. There is no answer-dependent retry or best-of selection.
+Use `--out results/...`. Runs write `run.json`, `requests.jsonl` and `responses.jsonl`. Resume requires identical data, prompts, protocol and configuration fingerprints. There is no answer-dependent retry or best-of selection.
 
-An MCQ response line is `{"id":"task/sample_id","response":"Final Answer: B"}`. JSON generation follows its task schema. Missing responses are rejected unless `--allow-incomplete` requests an incomplete diagnostic. `--text-surrogate` is a radio text diagnostic, not the paper audio metric.
+An MCQ response line is `{"id":"task/sample_id","response":"Final Answer: B"}`. JSON generation follows its task schema. By default the scorer requires a response for every selected sample. Use `--allow-incomplete` to inspect a partial model run with the full scoring denominator. For radio generation, `--text-surrogate` scores text directly as a diagnostic. The paper metric uses generated audio and an independent ASR transcript.
 
-`validate` checks data, references, media decoding, CSV alignment, option uniqueness, distributions and checksums. It rejects Chinese characters in public filenames, text and decoded JSON, including code/comments. It detects equivalent degree alternatives (`030°`/`30°`, `033°.75`/`33.75°`) while retaining signs, sides and units, and conservatively checks some missing figures, empty symbols, undefined numbered statements, damaged labels and AIS sentinel meanings. Text checks do not replace expert review or certify every media label.
+`validate` checks sample counts, answer and option fields, input references, file checksums, media decoding and trajectory alignment. It also checks public text for English-language release requirements.
 
-Quality exclusions need not leave equal answer-position counts. The actual distribution must match the manifest; `answer_position_stats` reports counts and the maximum-position baseline. Normal items are not reshuffled for exact balance. NAVTEX validation rejects complete reference bodies in input and checks coordinates/cancellation IDs. Electronic charts support inherited windows and named regions.
+The validator compares answer-position counts with the manifest and reports the majority-position baseline. NAVTEX checks cover coordinates, cancellation identifiers and reference-body leakage. Electronic chart checks cover both chart windows and named regions.
 
-Task instructions, CoT wording and metrics are preserved. `--strict-release` also checks expert/provenance/rights status; current data do not satisfy all strict-release conditions. Counts and some scopes differ from the historical paper. Tests and reference-answer scoring diagnostics verify software plumbing and do not produce model experiment results.
-
-Version `1.3.4-visual-en` restores 35 samples with reviewed English-localized media. The manifest identifies the 11 visual derivatives and hashes. Original question windows and answer keys are retained; five edited ship photographs now use PNG paths. This preprocessing changes the image variant and dataset fingerprint, so results from a previous version must not be silently resumed or reused. No base task prompt, CoT instruction, metric or inference parameter changes are introduced.
+Use `--strict-release` to include the recorded expert review, source provenance, rights and paper-count checks in the exit status. See the manifest’s `release_status` fields for the current evidence. Unit tests exercise the scoring code with known answers. To measure model performance, run `run` with a model configuration and `score` its saved responses.
 
 NAVTEX dispatch briefs use the transmission order for the header and the operational report for the body. The benchmark scores all 101 generation records, including repeated reports. Compare runs on the same dataset revision.

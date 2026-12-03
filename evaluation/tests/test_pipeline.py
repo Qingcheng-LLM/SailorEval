@@ -71,7 +71,7 @@ class MetricTests(unittest.TestCase):
 
 
 class RequestTests(unittest.TestCase):
-    def test_archived_expert_proposal_is_not_a_runtime_dependency(self):
+    def test_unsupported_subset_is_rejected(self):
         with self.assertRaisesRegex(ValueError,'full test set only'):
             select_rows('maritime_english',subset='proposed_expert')
     def test_references_and_future_source_paths_do_not_enter_prompt(self):

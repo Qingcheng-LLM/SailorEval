@@ -13,7 +13,7 @@
     "expert_subset_per_task": 100,
     "minimum_experts_per_task": 2,
     "asr_model": "Whisper Large-v3",
-    "source": "Supplied manuscript pp.5-7 and supplementary Appendices A,F,G; reference PDFs archived outside the standalone code/data package."
+    "source": "Manuscript, pp. 5–7, and supplementary Appendices A, F and G."
   },
   "added_defaults_not_reported_in_paper": {
     "seed": 42,
@@ -37,14 +37,14 @@
     },
     "geodesic": "GeographicLib WGS84 ellipsoid; s12 / 1000",
     "invalid_mcq_or_classification": "counts as incorrect; denominator includes all selected samples",
-    "invalid_route_output": "MGDE is null/incomplete; valid-only average is diagnostic and never a replacement",
+    "invalid_route_output": "A missing or invalid prediction yields a null MGDE. The valid-only mean is a diagnostic.",
     "missing_responses": "reject by default; --allow-incomplete retains the full denominator and marks run incomplete",
     "unsupported_modality": "fail explicitly; never silently substitute a transcript or drop a sample",
     "unsupported_provider_parameters": "must be explicitly listed in model configuration; effective parameters are recorded",
-    "expert_subset": "Historical expert IDs unavailable; draft proposals archived and not distributed with this test-only dataset.",
+    "expert_subset": "The evaluator supports the full test split. The historical expert-subset sample IDs are unavailable.",
     "request_roles": "paper instruction and query combined in one user message; no extra system instructions",
-    "option_order": "Initial seed42 balancing is retained. Targeted corrections preserve each item's answer letter; subsequent quality exclusions may leave small count differences. Validate reports actual distributions and the majority-position baseline. Do not reshuffle normal items to restore exact balance. Fixed choices are in test.jsonl; reannotation history is outside the test data.",
-    "asr_revision": "must record actual model revision/weight hash; no unverified historical revision is invented"
+    "option_order": "Use the option order in each test record. Validation reports answer-position counts and the majority-position baseline.",
+    "asr_revision": "Record the ASR model revision or checkpoint hash used for each run."
   },
   "cot_tasks": [
     "chart_usage",
@@ -68,16 +68,16 @@
     "provider_audio": "https://developers.openai.com/api/docs/guides/audio-chat-completions"
   },
   "dataset_quality_policy": {
-    "source": "Supplied supplementary Appendix C, p.3, and Appendix D task-construction descriptions; checked against Appendix A examples.",
-    "scope": "Only confirmed defective or answer-revealing inherited repairs are revised. Normal samples are preserved; no global option reshuffling.",
-    "difficulty": "Retain the professional knowledge target; use complete conditions and plausible distractors. Wording complexity is not a difficulty score.",
+    "source": "Supplementary Appendix C (quality criteria), Appendix D (task construction) and Appendix A (examples).",
+    "scope": "Item review checks that each question supplies the conditions needed to identify a supported answer.",
+    "difficulty": "Questions target the maritime skills described in Appendix C. The release does not assign empirical difficulty ratings.",
     "empirical_difficulty_verified": false,
     "expert_reapproval_recorded": false,
     "generation_input": "NAVTEX inputs provide a dispatch and source facts, or structured header and body facts. Reference bodies are withheld.",
     "known_paper_data_differences": [
-      "AIS forecast horizons remain 306?587 seconds; no unsupported 30-minute targets are fabricated.",
-      "530 retained ENCU items remain literal two-window text grounding and need further expert reannotation for full historical scope. Thirty items on six charts are restored with reviewed English-localized image derivatives; question text, answer keys and window coordinates are unchanged.",
-      "Historical expert-subset IDs, all expert signoffs and source rights remain unverified."
+      "The paper describes a 30-minute forecast horizon. The released AIS targets are 306–587 seconds after the last input.",
+      "Electronic-chart understanding comprises five named-region interpretation questions and 530 two-window text-grounding questions.",
+      "The release provides the full test split. The sample IDs used for the expert subset in the paper are unavailable."
     ]
   }
 }

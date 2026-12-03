@@ -20,11 +20,11 @@
   },
   "cot": "Please analyze the problem step by step based on the given scenario, maritime rules, operational procedures, and relevant professional knowledge. Carefully identify the key factors involved in the problem. When necessary, reason about spatial relationships, vessel movements, environmental conditions, safety constraints, and possible operational risks before making a decision. Do not directly guess the answer. Your reasoning should be logically consistent with maritime practice and international maritime regulations. After completing the reasoning process, provide the final answer in the following format: Final Answer: {option}",
   "curated_amendments": {
-    "ship_identification": "Example-specific filename and the unrepresented class count were replaced with generic image/category wording. The category vocabulary still includes all 31 paper categories.",
-    "radio_generation": "All reference facts, sender, recipient and source-specified priority come from one coherent source-dialogue report at one time point. No MMSI is invented if absent.",
+    "ship_identification": "Select a vessel category from the supplied 31-category vocabulary.",
+    "radio_generation": "Use the reported sender, recipient, priority and facts for the event. Include an MMSI when the source supplies one.",
     "message_generation": "Compose a NAVTEX message from a dispatch brief and its supporting facts or from a structured source report. Use the issue time in the header and retain the source observations in the body.",
-    "output_contracts": "Machine-readable output constraints below are added defaults, not undocumented claims about historical runs.",
+    "output_contracts": "The evaluator specifies machine-readable response formats for parsing and scoring.",
     "message_parsing": "Interpret received warnings, including the scope of restrictions, the status of aids, cancellations, forecasts and the distinction between observation, issue and reception times.",
-    "electronic_chart": "Five source-pixel-verified light/limitation questions use labelled chart regions and professional chart interpretation. The other 530 inherited two-window text-grounding samples are unchanged and remain a known difference from the historical ENCU scope. No source labels are supplied as answers in input context."
+    "electronic_chart": "Five questions refer to named chart regions. The other 530 ask about text in two chart windows."
   }
 }
