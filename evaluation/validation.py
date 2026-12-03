@@ -97,10 +97,6 @@ def validate(write_checksums=False,strict_release=False,report_path=None):
                         if not(0<=x0<x1<=1000 and 0<=y0<y1<=1000):errors.append('invalid chart window: '+uid)
                 if tid=='message_parsing' and not row['context'].get('message'):errors.append('missing message text: '+uid)
                 if tid=='message_generation':
-                    answer=row['answer'];fixed=answer['fixed_fields'];context=row['context']
-                    if set(fixed)!=set(['message_id','datetime','category_line']):errors.append('invalid NAVTEX fixed fields: '+uid)
-                    stamp=datetime.strptime(fixed['datetime'],'%d%H%M UTC %b %y').isoformat(timespec='minutes')+'Z'
-                    if context['datetime_utc']!=stamp or context['message_id']!=fixed['message_id'] or context['category_line']!=fixed['category_line']:errors.append('NAVTEX input/reference fields differ: '+uid)
                     errors.extend(message+': '+uid for message in navtex_input_errors(row))
                 if tid=='radio_generation':
                     context=row['context'];answer=row['answer'];vessel=context['vessel_name'];mmsi=context.get('mmsi')

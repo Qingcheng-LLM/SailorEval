@@ -13,7 +13,7 @@ git clone https://github.com/Qingcheng-LLM/SailorEval.git
 cd SailorEval
 python -m pip install -r evaluation/requirements.txt
 python -m pip install huggingface_hub
-hf download DMU-ITREC/SailorEval --repo-type dataset --revision e12d99bf9413729981dab242a55dda24595f6dad --include "datasets/*" --local-dir .
+hf download DMU-ITREC/SailorEval --repo-type dataset --revision ef00b9846706c8eb962c9cf4192760c8d4e88597 --include "datasets/*" --local-dir .
 ```
 
 List the tasks, verify the downloaded files, then inspect a single answer-free request. These commands run locally without a model API key.

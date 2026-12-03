@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'datasets'
-DATASET_VERSION = '1.3.4-visual-en'
+DATASET_VERSION = '1.4.0-navtex-en'
 
 
 def normalized_text(value):

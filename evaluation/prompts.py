@@ -21,6 +21,8 @@ def build_request(row, mode='direct', modality='full', audio_variant='clean'):
     elif task=='route_prediction':
         parts.append('Output one JSON object with numeric LAT and LON fields. Do not output additional coordinates.')
     elif task=='message_generation':
+        if 'dispatch' in row.get('context', {}):
+            parts.append('For dispatch briefs, join the station and subject letters with the two-digit sequence number. Insert the supplied entries into the heading format and uppercase the result. Use the dispatch issue time for the header.')
         parts.append('Output JSON only: {"model_answer":{"fixed_fields":{"message_id":"...","datetime":"...","category_line":"..."},"open_content":"..."}}. Use the NAVTEX timestamp format DDHHMM UTC MON YY.')
     elif task=='ship_identification':
         parts.append('Output exactly one category name from the supplied list.')

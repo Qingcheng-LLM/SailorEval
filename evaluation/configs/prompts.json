@@ -22,9 +22,9 @@
   "curated_amendments": {
     "ship_identification": "Example-specific filename and the unrepresented class count were replaced with generic image/category wording. The category vocabulary still includes all 31 paper categories.",
     "radio_generation": "All reference facts, sender, recipient and source-specified priority come from one coherent source-dialogue report at one time point. No MMSI is invented if absent.",
-    "message_generation": "Source NAVTEX key semantics are provided as structured facts, not verbatim reference-body sentences. Reference bodies, three fixed fields, output schema and 0.8 EM + 0.2 BLEU metric are retained. Unqualified numeric-source entries are withheld rather than assigned invented units.",
+    "message_generation": "Compose a NAVTEX message from a dispatch brief and its supporting facts or from a structured source report. Use the issue time in the header and retain the source observations in the body.",
     "output_contracts": "Machine-readable output constraints below are added defaults, not undocumented claims about historical runs.",
-    "message_parsing": "Rewritten two-field reading questions use only verifiable readable source text and distinguish reception metadata from message UTC groups.",
+    "message_parsing": "Interpret received warnings, including the scope of restrictions, the status of aids, cancellations, forecasts and the distinction between observation, issue and reception times.",
     "electronic_chart": "Five source-pixel-verified light/limitation questions use labelled chart regions and professional chart interpretation. The other 530 inherited two-window text-grounding samples are unchanged and remain a known difference from the historical ENCU scope. No source labels are supplied as answers in input context."
   }
 }

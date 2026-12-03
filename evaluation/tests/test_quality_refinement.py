@@ -28,6 +28,35 @@ class QualityRefinementTests(unittest.TestCase):
         corrupted['context']['semantic_facts']['cancellation']['prior_warning_ids']=['999999/99']
         self.assertIn('cancellation identifier absent from source reference',navtex_input_errors(corrupted))
 
+    def test_dispatch_header_and_observation_time_have_separate_roles(self):
+        rows = {row['id']: row for row in read_jsonl(DATA/'message_generation/test.jsonl')}
+        row = rows['message_generation/q079']
+        self.assertEqual(navtex_input_errors(row), [])
+        prompt = build_request(row)['prompt']
+        fixed = row['answer']['fixed_fields']
+        for value in fixed.values():
+            self.assertNotIn(value, prompt)
+        self.assertIn('101637 UTC APR 26', prompt)
+        bad = copy.deepcopy(row)
+        bad['context']['dispatch']['issued_utc'] = '2026-04-10T16:37Z'
+        self.assertIn('NAVTEX input/reference fields differ', navtex_input_errors(bad))
+        bad = copy.deepcopy(row)
+        bad['context']['dispatch']['heading_entries']['notice'] = '136/2026'
+        self.assertIn('NAVTEX input/reference fields differ', navtex_input_errors(bad))
+        short = rows['message_generation/q104']
+        self.assertEqual(short['context']['dispatch']['sequence'], 7)
+        self.assertEqual(short['answer']['fixed_fields']['message_id'], 'CW07')
+        self.assertEqual(navtex_input_errors(short), [])
+
+    def test_dispatch_checks_include_the_submission_and_keep_legacy_inputs_readable(self):
+        rows = read_jsonl(DATA/'message_generation/test.jsonl')
+        row = copy.deepcopy(rows[0])
+        row['question'] = row['answer']['open_content']
+        self.assertIn('complete reference body appears in model input', navtex_input_errors(row))
+        legacy = next(r for r in rows if 'datetime_utc' in r['context'])
+        self.assertEqual(navtex_input_errors(legacy), [])
+        self.assertNotIn('For dispatch briefs', build_request(legacy)['prompt'])
+
     def test_numerical_answers_have_independent_physical_checks(self):
         tasks=['chart_usage','ship_structure','marine_engineering','navigation_environment']
         rows={r['id']:r for tid in tasks for r in read_jsonl(DATA/tid/'test.jsonl')}

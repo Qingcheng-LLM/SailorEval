@@ -60,3 +60,5 @@ Quality exclusions need not leave equal answer-position counts. The actual distr
 Task instructions, CoT wording and metrics are preserved. `--strict-release` also checks expert/provenance/rights status; current data do not satisfy all strict-release conditions. Counts and some scopes differ from the historical paper. Tests and reference-answer scoring diagnostics verify software plumbing and do not produce model experiment results.
 
 Version `1.3.4-visual-en` restores 35 samples with reviewed English-localized media. The manifest identifies the 11 visual derivatives and hashes. Original question windows and answer keys are retained; five edited ship photographs now use PNG paths. This preprocessing changes the image variant and dataset fingerprint, so results from a previous version must not be silently resumed or reused. No base task prompt, CoT instruction, metric or inference parameter changes are introduced.
+
+NAVTEX dispatch briefs use the transmission order for the header and the operational report for the body. The benchmark scores all 101 generation records, including repeated reports. Compare runs on the same dataset revision.

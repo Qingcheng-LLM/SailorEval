@@ -73,7 +73,7 @@
     "difficulty": "Retain the professional knowledge target; use complete conditions and plausible distractors. Wording complexity is not a difficulty score.",
     "empirical_difficulty_verified": false,
     "expert_reapproval_recorded": false,
-    "generation_input": "Key semantic facts are permitted; the complete target-body template is not provided for copying.",
+    "generation_input": "NAVTEX inputs provide a dispatch and source facts, or structured header and body facts. Reference bodies are withheld.",
     "known_paper_data_differences": [
       "AIS forecast horizons remain 306?587 seconds; no unsupported 30-minute targets are fabricated.",
       "530 retained ENCU items remain literal two-window text grounding and need further expert reannotation for full historical scope. Thirty items on six charts are restored with reviewed English-localized image derivatives; question text, answer keys and window coordinates are unchanged.",
